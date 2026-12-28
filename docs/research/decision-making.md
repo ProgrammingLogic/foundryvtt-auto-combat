@@ -44,5 +44,5 @@ This table is general background, not taken from one source, except the behaviou
 | A*                           | Best for one start and one known goal. We compare many enemies and many destination squares, so it would run many times                                                               |
 | **Dijkstra map**             | One search outward from the creature gives the cost and route to every reachable square. Answers "which enemy is closest by walking?" and "which squares can I attack from?" together |
 
-Recommendation: a Dijkstra search in `src/core`, with the adapter supplying which steps walls allow. It stays free of
+Chosen: a Dijkstra search in `src/core`, with the adapter supplying which steps walls allow. It stays free of
 Foundry, so the "nearer but walled off" case can be unit tested.

@@ -20,8 +20,8 @@ Foundry paths are relative to `client/` in build 351.
 
 `process` calls the `pf1CreateActionUse` hook with the `ActionUse` instance, then sets `shared.fullAttack = true`, then
 calls `alterRollData({})`, which defaults to a full attack. Setting `shared.fullAttack` in the hook is therefore
-overwritten. The planned approach is to recognise our own use in that hook (`shared.useOptions` is the same object we
-passed as `options`) and wrap `alterRollData` **on that one instance** so it receives `fullAttack: false`. `process`
+overwritten. `attack-adapter.js` therefore recognises our own use in that hook (`shared.useOptions` is the same object we
+passed as `options`) and wraps `alterRollData` **on that one instance** so it receives `fullAttack: false`. `process`
 then keeps only the first attack. No prototype is patched. Needs a live test.
 
 ### Other traps
@@ -84,7 +84,10 @@ From `documents/combat.mjs`, `_onUpdate` and `_manageTurnEvents`:
   unless `constrainOptions` says otherwise.
 - `movementAnimationPromise` is on the **Token** (`token.object.movementAnimationPromise`), not the document.
 - `TokenDocument#getOccupiedGridSpaceOffsets` lists the squares of large creatures.
-- Not checked: how Levels and Wall Height change `checkCollision`.
+- Wall Height 4.1.2 filters walls inside that same collision test, using the token's elevation and height
+  (`_testEdgeInclusion` in its `scripts/patches.js`), so it should apply without extra work. Levels was not checked: its
+  current release requires Foundry 14.
+- A move can be split into parts by scene regions. `TokenDocument#movement.state` is `pending` until the last part.
 
 ## Where the tag control can go
 

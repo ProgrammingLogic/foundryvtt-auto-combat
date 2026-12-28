@@ -5,7 +5,7 @@
   "type": "module",
   "description": "Plays tagged creatures' turns automatically in Pathfinder 1e on Foundry VTT.",
   "engines": {
-    "node": ">=22"
+    "node": ">=22.13"
   },
   "scripts": {
     "test": "vitest run",
