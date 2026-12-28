@@ -1,0 +1,78 @@
+{
+  "foundryvtt-auto-combat": {
+    "settings": {
+      "automationEnabled": {
+        "name": "Automation enabled",
+        "hint": "Play the turns of tagged creatures automatically."
+      },
+      "requireApproval": {
+        "name": "Require GM approval",
+        "hint": "Show each plan to the GM before anything happens."
+      },
+      "endTurnAutomatically": {
+        "name": "End the turn automatically",
+        "hint": "Move on to the next combatant once a creature has acted. A skipped or stopped turn is never ended."
+      },
+      "debugLogging": {
+        "name": "Debug logging",
+        "hint": "Write each decision and its scores to the browser console."
+      }
+    },
+    "tag": {
+      "button": "Auto combat",
+      "title": "Auto combat: {creature}",
+      "role": "Role",
+      "strategy": "Strategy",
+      "attack": "Attack",
+      "inherit": "Same as its actor",
+      "none": "No automation",
+      "enemy": "Enemy",
+      "summoned": "Summoned",
+      "automaticAttack": "Automatic (first melee weapon, else all natural attacks)",
+      "allNaturalAttacks": "All natural attacks",
+      "missingAttack": "Previously chosen attack (not available)",
+      "save": "Save",
+      "failed": "Auto combat could not save this tag. See the console for details."
+    },
+    "approval": {
+      "title": "{creature}'s turn",
+      "battlefieldChanged": "The battlefield changed while this was open, so here is a new plan.",
+      "score": "Why this plan",
+      "doIt": "Do it",
+      "skip": "Skip"
+    },
+    "plan": {
+      "fullAttackInPlace": "Full attack {target} with {attack}.",
+      "singleAttackInPlace": "Attack {target} once with {attack}.",
+      "fiveFootStepThenFullAttack": "Take a 5-foot step, then full attack {target} with {attack}.",
+      "moveThenSingleAttack": "Move, then attack {target} once with {attack}.",
+      "moveCloser": "Move closer to {target} without attacking.",
+      "doNothing": "Do nothing.",
+      "nobody": "nobody",
+      "movement": {
+        "fiveFootStep": "Moves 1 square.",
+        "move": "Moves {squares} squares.",
+        "doubleMove": "Moves {squares} squares, using a double move."
+      },
+      "provokes": "May provoke attacks of opportunity from: {enemies}",
+      "baseWeight": "Base weight",
+      "total": "Total"
+    },
+    "considerations": { "attack-of-opportunity": "Provokes an attack of opportunity" },
+    "nothingToDo": "{creature} found nothing useful to do.",
+    "stopped": {
+      "message": "Auto combat left {creature}'s turn to you: {reason}",
+      "unexpected": "something went wrong. See the console for details.",
+      "turnEnded": "the turn changed or the game was paused.",
+      "sceneNotViewed": "you are not viewing its scene.",
+      "unsupportedGrid": "only square grids with 5-foot squares are supported.",
+      "noMeleeAttack": "it has no usable melee attack.",
+      "noReach": "its attack has no reach, so it would have to enter its target's square.",
+      "chosenAttackMissing": "the attack chosen in its tag is no longer available.",
+      "unknownStrategy": "its strategy \"{strategy}\" does not exist.",
+      "movementInterrupted": "its movement was interrupted.",
+      "targetGone": "its target is gone.",
+      "attackFailed": "{attack} could not be used."
+    }
+  }
+}

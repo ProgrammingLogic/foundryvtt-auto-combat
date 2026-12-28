@@ -5,6 +5,8 @@
   "version": "0.1.0",
   "authors": [{ "name": "ProgrammingLogic", "url": "https://github.com/ProgrammingLogic" }],
   "url": "https://github.com/ProgrammingLogic/foundryvtt-auto-combat",
+  "manifest": "https://raw.githubusercontent.com/ProgrammingLogic/foundryvtt-auto-combat/main/module.json",
+  "download": "https://github.com/ProgrammingLogic/foundryvtt-auto-combat/archive/refs/heads/main.zip",
   "compatibility": { "minimum": "13", "verified": "13.351", "maximum": "13" },
   "relationships": {
     "systems": [
