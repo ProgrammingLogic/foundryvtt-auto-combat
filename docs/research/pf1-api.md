@@ -6,15 +6,15 @@ Foundry paths are relative to `client/` in build 351.
 
 ## Attacking
 
-| Question | Answer | Where |
-|---|---|---|
-| Attack without the dialog? | Yes. `item.use({ actionId, token, skipDialog: true })` | `documents/item/item-pf.mjs` `ItemPF.use` |
-| Always pass `skipDialog` | The default depends on a client setting and the held Shift key | `documents/settings.mjs` `getSkipActionPrompt` |
-| Choose the target | Targets are the *current user's* targeted tokens, read when the attack is processed. Target the token first | `action-use/action-use.mjs` `ActionUse.getTargets` |
-| Full attack | The default when the dialog is skipped | `ActionUse.alterRollData`: `formData.fullAttack ??= true` |
-| Single attack | No option exists. See below | `ActionUse.process` |
-| Success or failure | `use` resolves to the `ActionUse` on success, `{ err, code }` when requirements fail, and nothing when a hook or script cancels it | `ActionUse.process` |
-| Chat | `process` posts the card and awaits it, so damage buttons stay with the GM. `pf1PostActionUse` fires afterwards | `ActionUse.postMessage` |
+| Question                   | Answer                                                                                                                             | Where                                                     |
+| -------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------- |
+| Attack without the dialog? | Yes. `item.use({ actionId, token, skipDialog: true })`                                                                             | `documents/item/item-pf.mjs` `ItemPF.use`                 |
+| Always pass `skipDialog`   | The default depends on a client setting and the held Shift key                                                                     | `documents/settings.mjs` `getSkipActionPrompt`            |
+| Choose the target          | Targets are the _current user's_ targeted tokens, read when the attack is processed. Target the token first                        | `action-use/action-use.mjs` `ActionUse.getTargets`        |
+| Full attack                | The default when the dialog is skipped                                                                                             | `ActionUse.alterRollData`: `formData.fullAttack ??= true` |
+| Single attack              | No option exists. See below                                                                                                        | `ActionUse.process`                                       |
+| Success or failure         | `use` resolves to the `ActionUse` on success, `{ err, code }` when requirements fail, and nothing when a hook or script cancels it | `ActionUse.process`                                       |
+| Chat                       | `process` posts the card and awaits it, so damage buttons stay with the GM. `pf1PostActionUse` fires afterwards                    | `ActionUse.postMessage`                                   |
 
 ### Single attack without the dialog
 
@@ -34,24 +34,24 @@ then keeps only the first attack. No prototype is patched. Needs a live test.
 
 Shipped monsters show that "the attack" is ambiguous:
 
-- The orc has *Falchion* and *Javelin* attack items, and the javelin holds a thrown and a melee action.
-- The human skeleton has a *Claw* (natural, secondary) and a *Scimitar*.
+- The orc has _Falchion_ and _Javelin_ attack items, and the javelin holds a thrown and a melee action.
+- The human skeleton has a _Claw_ (natural, secondary) and a _Scimitar_.
 - Weapon items and attack items are duplicated: the same scimitar exists as both.
 
-In the rules, a full attack with natural weapons uses *all* of them, which here means several `use` calls.
+In the rules, a full attack with natural weapons uses _all_ of them, which here means several `use` calls.
 
 ## Reading the creature
 
-| Need | Source |
-|---|---|
+| Need               | Source                                                                                                                                                                                          |
+| ------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Range of an action | `action.getRange({ type: "single" \| "min" \| "max" })` in `components/action.mjs`. Resolves `melee`, `touch` and `reach` to the creature's reach. Returns the configured unit (feet or metres) |
-| Natural reach | `actor.system.traits.reach.total.melee` and `.reach` (`_prepareNaturalReach` in `documents/actor/actor-pf.mjs`) |
-| Size and stature | `actor.system.traits.size.value`, `actor.system.traits.stature`; `ActorPF.getReach` maps them |
-| Speed | `actor.system.attributes.speed.land.total`, already reduced for armour and encumbrance. `fly`, `swim`, `climb`, `burrow` likewise |
-| Conditions | `actor.statuses.has(id)`. `hasCondition` is deprecated |
-| Melee or ranged | `action.isRanged`, `action.hasAttack`, `action.isCombatManeuver`, `action.actionType` (`mwak`, `rwak`, `twak`) |
-| Item usable | `item.isActive` |
-| Reach corner rule | `canvas/attack-reach.mjs` lets a 10-foot reach hit the second diagonal, unless the `alternativeReachCornerRule` setting is on |
+| Natural reach      | `actor.system.traits.reach.total.melee` and `.reach` (`_prepareNaturalReach` in `documents/actor/actor-pf.mjs`)                                                                                 |
+| Size and stature   | `actor.system.traits.size.value`, `actor.system.traits.stature`; `ActorPF.getReach` maps them                                                                                                   |
+| Speed              | `actor.system.attributes.speed.land.total`, already reduced for armour and encumbrance. `fly`, `swim`, `climb`, `burrow` likewise                                                               |
+| Conditions         | `actor.statuses.has(id)`. `hasCondition` is deprecated                                                                                                                                          |
+| Melee or ranged    | `action.isRanged`, `action.hasAttack`, `action.isCombatManeuver`, `action.actionType` (`mwak`, `rwak`, `twak`)                                                                                  |
+| Item usable        | `item.isActive`                                                                                                                                                                                 |
+| Reach corner rule  | `canvas/attack-reach.mjs` lets a 10-foot reach hit the second diagonal, unless the `alternativeReachCornerRule` setting is on                                                                   |
 
 The system has no single "can act" property. Conditions that rule out acting: `dead`, `dying`, `unconscious`, `sleep`,
 `paralyzed`, `petrified`, `stunned`, `dazed`, `cowering`, `helpless`. Conditions that limit it: `staggered` and
